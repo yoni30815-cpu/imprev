@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="L'Imprévu - Pizzeria artisanale. Des saveurs surprenantes, des ingrédients frais et une ambiance conviviale.">
+    <title>L'Imprévu | Pizzeria Authentique</title>
+    
+    <!-- Importation des polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Bibliothèque d'icônes (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --color-primary: #D32F2F; /* Rouge tomate */
+            --color-secondary: #FFCA28; /* Jaune fromage/maïs */
+            --color-text: #333333;
+            --color-bg-light: #FFF9F0; /* Blanc cassé chaud */
+            --color-bg-white: #FFFFFF;
+            --color-bg-dark: #1A1A1A;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --container-width: 1200px;
+            --transition: all 0.3s ease;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-bg-light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- TYPOGRAPHIE --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- COMPOSANTS --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #b71c1c;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--color-bg-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--color-primary);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/seed/pizzahero/1920/1080.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px; /* Offset header */
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features {
+            padding: 80px 0;
+            background-color: var(--color-bg-white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-card {
+            padding: 20px;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* --- MENU SECTION --- */
+        .menu {
+            padding: 100px 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .menu-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--color-primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .menu-info {
+            padding: 25px;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-title {
+            font-size: 1.3rem;
+            color: var(--color-text);
+        }
+
+        .menu-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .menu-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .menu-btn {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background: transparent;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .menu-btn:hover {
+            background-color: var(--color-bg-light);
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            padding: 100px 0;
+            background-color: var(--color-bg-white);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 5px solid var(--color-secondary);
+            border-radius: 10px;
+            z-index: 0;
+        }
+
+        .about-image img {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- INFO / CONTACT SECTION --- */
+        .info-section {
+            background-color: var(--color-bg-dark);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .info-col h3 {
+            color: var(--color-secondary);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item i {
+            color: var(--color-primary);
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .hours-table td {
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .hours-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #111;
+            color: #777;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero-buttons { flex-direction: column; }
+            
+            .hamburger { display: block; }
+            
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-image::before {
+                top: 10px;
+                left: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-pizza-slice"></i> L'Imprévu
+            </a>
+            <div class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#accueil" class="active">Accueil</a></li>
+                    <li><a href="#apropos">Notre Histoire</a></li>
+                    <li><a href="#menu">La Carte</a></li>
+                    <li><a href="#infos">Infos & Contact</a></li>
+                    <li><a href="#reservation" class="btn btn-primary" style="padding: 8px 20px; color: white;">Réserver</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>L'Imprévu :<br>L'Art de la Surprise</h1>
+            <p>Découvrez nos pizzas authentiques cuites au feu de bois, préparées chaque jour avec des ingrédients frais et des saveurs inattendues.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">Voir la Carte</a>
+                <a href="#infos" class="btn btn-secondary">Nous Trouver</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-fire feature-icon"></i>
+                    <h3>Feu de Bois</h3>
+                    <p>Cuites à 400°C dans notre four traditionnel pour une pâte croustillante et moelleuse à la fois.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-leaf feature-icon"></i>
+                    <h3>Frais & Local</h3>
+                    <p>Nous sourçons nos légumes chez des producteurs locaux et utilisons de la farine bio.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-truck-fast feature-icon"></i>
+                    <h3>Livraison Rapide</h3>
+                    <p>Vos pizzas livrées chaudes à votre porte en moins de 30 minutes ou c'est gratuit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://picsum.photos/seed/chefpizza/600/400.jpg" alt="Chef préparant une pizza">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title" style="text-align: left;">Une Passion Ancienne</h2>
+                    <p>Depuis 2010, L'Imprévu perpétue la tradition napolitaine. Notre fondateur, Giovanni, a importé son savoir-faire et son secret : une pâte levée lentement pendant 48 heures.</p>
+                    <p>Chez nous, pas de congélateur, pas de raccourcis. Chaque pizza est étirée à la main et garnie avec générosité. Venez savourer une expérience culinaire unique dans une ambiance conviviale et familiale.</p>
+                    <a href="#menu" style="color: var(--color-primary); font-weight: 700; border-bottom: 2px solid var(--color-primary);">Découvrir nos secrets</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">Nos Signatures</h2>
+            <p class="section-subtitle">Une sélection de nos créations favorites, préparées avec amour.</p>
+            
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <article class="menu-card">
+                    <span class="badge">Best-Seller</span>
+                    <img src="https://picsum.photos/seed/margherita/400/300.jpg" alt="Pizza Margherita" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-title">La Reine Margherita</h3>
+                            <span class="menu-price">12.50€</span>
+                        </div>
+                        <p class="menu-desc">Sauce tomate San Marzano, mozzarella di bufala DOP, basilic frais, huile d'olive extra vierge.</p>
+                        <button class="menu-btn" onclick="addToCart('Reine Margherita')">Ajouter au panier</button>
+                    </div>
+                </article>
+
+                <!-- Item 2 : La Nouvelle Israélienne -->
+                <article class="menu-card">
+                    <span class="badge" style="background-color: var(--color-secondary); color: black;">Nouveauté</span>
+                    <img src="https://picsum.photos/seed/israelianpizza/400/300.jpg" alt="Pizza Israélienne" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-title">L'Israélienne</h3>
+                            <span class="menu-price">13.00€</span>
+                        </div>
+                        <p class="menu-desc">Sauce tomate généreuse, double mozzarella, délicieuses olives vertes dénoyautées.</p>
+                        <button class="menu-btn" onclick="addToCart('L\'Israélienne')">Ajouter au panier</button>
+                    </div>
+                </article>
+
+                <!-- Item 3 -->
+                <article class="menu-card">
+                    <img src="https://picsum.photos/seed/calzone/400/300.jpg" alt="Calzone" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Le Calzone Doré</h3>
+                            <span class="menu-price">13.50€</span>
+                        </div>
+                        <p class="menu-desc">Pizza fermée garnie de ricotta, basilic, jambon, sauce tomate et oeuf.</p>
+                        <button class="menu-btn" onclick="addToCart('Calzone Doré')">Ajouter au panier</button>
+                    </div>
+                </article>
+
+                <!-- Item 4 -->
+                <article class="menu-card">
+                    <img src="https://picsum.photos/seed/regina/400/300.jpg" alt="Pizza Regina" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-title">La Regina</h3>
+                            <span class="menu-price">14.00€</span>
+                        </div>
+                        <p class="menu-desc">Sauce tomate, mozzarella, champignons sauvages, jambon de Parme.</p>
+                        <button class="menu-btn" onclick="addToCart('La Regina')">Ajouter au panier</button>
+                    </div>
+                </article>
+
+                 <!-- Item 5 -->
+                 <article class="menu-card">
+                    <img src="https://picsum.photos/seed/pepperoni/400/300.jpg" alt="Pizza Pepperoni" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-title">La Choripan</h3>
+                            <span class="menu-price">13.50€</span>
+                        </div>
+                        <p class="menu-desc">Sauce tomate, double mozzarella, chorizo fort, oignons rouges, piments frais.</p>
+                        <button class="menu-btn" onclick="addToCart('La Choripan')">Ajouter au panier</button>
+                    </div>
+                </article>
+
+                 <!-- Item 6 -->
+                 <article class="menu-card">
+                    <span class="badge">Végétarien</span>
+                    <img src="https://picsum.photos/seed/4fromages/400/300.jpg" alt="Pizza 4 fromages" class="menu-img">
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Les 4 Fromages</h3>
+                            <span class="menu-price">13.00€</span>
+                        </div>
+                        <p class="menu-desc">Mozzarella, gorgonzola, reblochon, parmesan sur base crème ou tomate.</p>
+                        <button class="menu-btn" onclick="addToCart('4 Fromages')">Ajouter au panier</button>
+                    </div>
+                </article>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#" class="btn btn-primary">Voir la carte complète (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info & Contact Section -->
+    <section id="infos" class="info-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Infos Pratiques</h2>
+            <p class="section-subtitle" style="color: #ccc;">Nous sommes ravis de vous accueillir.</p>
+            
+            <div class="info-grid">
+                <!-- Colonne 1 : Contact -->
+                <div class="info-col">
+                    <h3>Nous Contacter</h3>
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong>Adresse :</strong><br>
+                            12 Rue de la République<br>
+                            75001 Paris, France
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <strong>Téléphone :</strong><br>
+                            01 23 45 67 89
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <strong>Email :</strong><br>
+                            contact@limprevu-pizza.fr
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne 2 : Horaires -->
+                <div class="info-col">
+                    <h3>Horaires d'Ouverture</h3>
+                    <table class="hours-table">
+                        <tr>
+                            <td>Lundi - Jeudi</td>
+                            <td style="text-align: right;">11:00 - 14:30 / 18:30 - 22:30</td>
+                        </tr>
+                        <tr>
+                            <td>Vendredi - Samedi</td>
+                            <td style="text-align: right;">11:00 - 23:00</td>
+                        </tr>
+                        <tr>
+                            <td>Dimanche</td>
+                            <td style="text-align: right;">11:00 - 22:00</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Colonne 3 : Réservation -->
+                <div class="info-col" id="reservation">
+                    <h3>Réserver une table</h3>
+                    <p style="margin-bottom: 20px; color: #ccc;">Pour les groupes de plus de 8 personnes, merci de nous appeler directement.</p>
+                    <form style="display: flex; flex-direction: column; gap: 10px;" onsubmit="event.preventDefault(); alert('Merci ! Votre demande de réservation a été envoyée. (Simulation)');">
+                        <input type="text" placeholder="Nom complet" style="padding: 10px; border-radius: 5px; border: none;">
+                        <input type="tel" placeholder="Téléphone" style="padding: 10px; border-radius: 5px; border: none;">
+                        <input type="date" style="padding: 10px; border-radius: 5px; border: none;">
+                        <button type="submit" class="btn btn-primary" style="text-align: center;">Réserver</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 L'Imprévu Pizzeria. Tous droits réservés.</p>
+            <div style="margin-top: 10px; font-size: 1.2rem;">
+                <a href="#" style="margin: 0 10px;"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" style="margin: 0 10px;"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" style="margin: 0 10px;"><i class="fa-brands fa-tripadvisor"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript minimal pour l'interactivité -->
+    <script>
+        // Menu Mobile Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Change icon
+            const icon = hamburger.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Fermer le menu mobile lors du clic sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.querySelector('i').classList.remove('fa-xmark');
+                hamburger.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Simulation de feedback utilisateur (Panier)
+        function addToCart(itemName) {
+            // Création d'une petite notification toast
+            const toast = document.createElement('div');
+            toast.innerText = `"${itemName}" a été ajouté au panier ! 🍕`;
+            toast.style.position = 'fixed';
+            toast.style.bottom = '20px';
+            toast.style.right = '20px';
+            toast.style.backgroundColor = '#333';
+            toast.style.color = 'white';
+            toast.style.padding = '15px 25px';
+            toast.style.borderRadius = '5px';
+            toast.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+            toast.style.zIndex = '2000';
+            toast.style.animation = 'fadeIn 0.5s, fadeOut 0.5s 2.5s forwards';
+
+            // Ajout de l'animation fadeOut dans le style si besoin, ici simplifié
+            const styleSheet = document.createElement("style");
+            styleSheet.innerText = `@keyframes fadeOut { from {opacity:1; bottom:20px;} to {opacity:0; bottom: -20px;} }`;
+            document.head.appendChild(styleSheet);
+
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Highlight Navigation on Scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
